@@ -1,0 +1,18 @@
+# nixpacks.toml — instrui o Railway sobre como buildar e iniciar o projeto
+
+[phases.setup]
+nixPkgs = ["nodejs_20"]
+
+[phases.install]
+cmds = [
+  "npm install",
+  "cd client && npm install"
+]
+
+[phases.build]
+cmds = [
+  "cd client && npm run build"
+]
+
+[start]
+cmd = "node server.js"
